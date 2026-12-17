@@ -1,12 +1,16 @@
 const express = require("express")
 const booksRoutes = require("./routes/books")
-const mongoose = require ('mongoose')
+const mongoose = require('mongoose')
 
+const dotenv = require("dotenv");
+dotenv.config();
 
 const app = express()
 
 const SERVER_PORT = process.env.SERVER_PORT || 3001
-const CONNECTION_URL = "mongodb+srv://johnkenny264_db_user:BmSdUo7lVrt9QiLJ@cluster0.gqkmmtp.mongodb.net/"
+const CONNECTION_URL = process.env.MONGODB_URI || "mongodb://localhost:27017/mydatabase"
+
+
 
 app.use(express.json())
 app.use(express.urlencoded())
@@ -19,7 +23,6 @@ mongoose.connect(CONNECTION_URL)
 
 app.use("/api/v1", booksRoutes)
 
-app.use("/api/v1", userRoutes)
 
 app.route("/")
     .get((req, res) => {

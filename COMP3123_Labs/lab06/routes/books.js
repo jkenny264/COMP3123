@@ -10,7 +10,7 @@ const mongoose = require ('mongoose')
 routes.get("/books", async (req, res) => {
     try {
         const books = await BookModel.find()
-        res.send(books)
+        res.send(books);
     } catch (err) {
         res.status(500).send({ message: err.message || "Some error occurred while retrieving books." })
     }
@@ -40,7 +40,7 @@ routes.put("/book/:bookid", async (req, res) => {
         if (!book) {
             return res.status(404).send({ message: "Book not found" })
         }
-        res.send(book)
+        res.send(book);
     } catch (err) {
         res.status(400).send({ message: err.message || "Some error occurred while updating the book." })
     }
@@ -67,24 +67,32 @@ routes.delete("/book/:bookid", async (req, res) => {
 
 //Get Book By ID
 routes.get("/book/:bookid", async (req, res) => {
-    const bookid = req.params.bookid
+    const bookid = req.params.bookid;
     
     try {
         if (!mongoose.Types.ObjectId.isValid(bookid)) {
             return res.status(400).send({ message: "Invalid book ID" });
         }
 
-        if (!mongoose.Types.Object.isValid(bookid)){
-
-        }
         
-        const book = await BookModel.findById(bookid)
+        const book = await BookModel.findById(bookid);
         if (!book) {
-            return res.status(404).send({ message: "Book not found" })
+            return res.status(404).send({ message: "Book not found" });
         }
-        res.send(book)
+        res.send(book);
     } catch (err) {
         res.status(500).send({ message: err.message || "Some error occurred while retrieving the book." })
+    }
+})
+
+
+//Get All Books in sorted order
+routes.get("/books/sort", async(req, res) => {
+    try {
+        const books = await BookModel.find().sort({ publishedYear: 1 }); // Sort by publishedYear in ascending order
+        res.send(books);
+    } catch (err) {
+        res.status(500).send({ message: err.message || "Some error occurred while retrieving books." })
     }
 })
 
@@ -93,7 +101,7 @@ routes.get("/books/year/:year", async(req, res) => {
     const year = req.params.year;
     try {
         const books = await BookModel.find({ publishedYear: year });
-        res.send(books)
+        res.send(books);
     } catch (err) {
         res.status(500).send({ message: err.message || "Some error occurred while retrieving books." })
     }
